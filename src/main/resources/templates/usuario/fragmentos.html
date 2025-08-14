@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Tabla de usuarios -->
+<div th:fragment="tablaUsuarios(usuarios)">
+    <table class="table table-dark table-striped">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Apellidos</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Activo</th>
+                <th>Imagen</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="u : ${usuarios}">
+                <td th:text="${u.nombre}"></td>
+                <td th:text="${u.apellidos}"></td>
+                <td th:text="${u.correo}"></td>
+                <td th:text="${u.telefono}"></td>
+                <td><span th:text="${u.activo} ? 'Sí' : 'No'"></span></td>
+                <td>
+                    <img th:if="${u.rutaImagen}" th:src="${u.rutaImagen}" alt="Foto" style="width:60px;"/>
+                </td>
+                <td>
+                    <a th:href="@{/usuario/modificar/{id}(id=${u.id})}" class="btn btn-warning btn-sm">Editar</a>
+                    <a th:href="@{/usuario/eliminar/{id}(id=${u.id})}" class="btn btn-danger btn-sm"
+                       onclick="return confirm('¿Eliminar usuario?')">Eliminar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Formulario de usuario -->
+<div th:fragment="formUsuario(usuario)">
+    <form th:action="@{/usuario/guardar}" th:object="${usuario}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+
+        <div class="mb-3">
+            <label>Nombre</label>
+            <input type="text" th:field="*{nombre}" class="form-control" required/>
+        </div>
+
+        <div class="mb-3">
+            <label>Apellidos</label>
+            <input type="text" th:field="*{apellidos}" class="form-control"/>
+        </div>
+
+        <div class="mb-3">
+            <label>Correo</label>
+            <input type="email" th:field="*{correo}" class="form-control" required/>
+        </div>
+
+        <div class="mb-3">
+            <label>Teléfono</label>
+            <input type="text" th:field="*{telefono}" class="form-control"/>
+        </div>
+
+        <div class="mb-3">
+            <label>Ruta Imagen</label>
+            <input type="text" th:field="*{rutaImagen}" class="form-control"/>
+        </div>
+
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" th:field="*{activo}"/>
+            <label class="form-check-label">Activo</label>
+        </div>
+
+        <button class="btn btn-primary">Guardar</button>
+        <a th:href="@{/usuario/listado}" class="btn btn-secondary">Cancelar</a>
+    </form>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head th:replace="~{layout/plantilla :: head}">
+    <title>Registro de Usuario</title>
+</head>
+<body>
+
+<!-- 1️⃣ Fragmento para crear nuevo usuario -->
+<section th:fragment="nuevoUsuario">
+    <div class="row py-2 justify-content-center">
+        <div class="col-md-3">
+            <section>
+                <div class="col-md-4 d-grid">
+                    <a th:href="@{/login}" class="btn btn-primary">
+                        <i class="fas fa-arrow-left"></i> [[#{accion.regresar}]]
+                    </a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="row py-2 justify-content-center">
+        <div class="col-md-4">
+            <form method="POST" th:action="@{/registro/crearUsuario}" 
+                  th:object="${usuario}" class="was-validated">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>[[#{usuario.registro}]]</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label>[[#{usuario.username}]]</label>
+                            <input type="text" class="form-control" th:field="*{username}" required/>
+                        </div>
+                        <div class="mb-3">
+                            <label>[[#{usuario.nombre}]]</label>
+                            <input type="text" class="form-control" th:field="*{nombre}" required/>
+                        </div>
+                        <div class="mb-3">
+                            <label>[[#{usuario.apellidos}]]</label>
+                            <input type="text" class="form-control" th:field="*{apellidos}" required/>
+                        </div>
+                        <div class="mb-3">
+                            <label>[[#{usuario.correo}]]</label>
+                            <input type="email" class="form-control" th:field="*{correo}" required/>
+                        </div>
+                    </div>
+                    <div class="card-footer text-end">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-envelope"></i> [[#{usuario.enviar.activacion}]]
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- 2️⃣ Fragmento para activar usuario -->
+<section th:fragment="activarUsuario">
+    <div class="row py-2 justify-content-center">
+        <div class="col-md-4">
+            <form method="POST" th:action="@{/registro/activar}" 
+                  th:object="${usuario}" class="was-validated" enctype="multipart/form-data">
+                <input type="hidden" th:field="*{id}"/>
+                <div class="card">
+                    <div class="card-header">
+                        <h4>[[#{registro.activar}]]</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label>[[#{usuario.username}]]</label>
+                            <input type="text" class="form-control" th:field="*{username}" required/>
+                        </div>
+                        <div class="mb-3">
+                            <label>[[#{usuario.nombre}]]</label>
+                            <input type="text" class="form-control" th:field="*{nombre}" required/>
+                        </div>
+                        <div class="mb-3">
+                            <label>[[#{usuario.apellidos}]]</label>
+                            <input type="text" class="form-control" th:field="*{apellidos}" required/>
+                        </div>
+                        <div class="mb-3">
+                            <label>[[#{usuario.correo}]]</label>
+                            <input type="email" class="form-control" th:field="*{correo}" required/>
+                        </div>
+                        <div class="mb-3">
+                            <label>[[#{usuario.telefono}]]</label>
+                            <input type="tel" class="form-control" th:field="*{telefono}"/>
+                        </div>
+                        <div class="mb-3">
+                            <label>[[#{usuario.password}]]</label>
+                            <input type="password" class="form-control" th:field="*{password}" required/>
+                        </div>
+                        <div class="mb-3">
+                            <label>[[#{usuario.imagen}]]</label>
+                            <input class="form-control" type="file" name="imagenFile" onchange="readURL(this);"/>
+                            <img id="blah" th:if="${usuario.rutaImagen}" th:src="@{${usuario.rutaImagen}}" 
+                                 alt="Imagen de usuario" height="200"/>
+                        </div>
+                    </div>
+                    <div class="card-footer text-end">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-check"></i> [[#{accion.activar}]]
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- 3️⃣ Fragmento para recordar usuario -->
+<section th:fragment="recordarUsuario">
+    <div class="row py-2 justify-content-center">
+        <div class="col-md-3">
+            <section>
+                <div class="col-md-4 d-grid">
+                    <a th:href="@{/login}" class="btn btn-primary">
+                        <i class="fas fa-arrow-left"></i> [[#{accion.regresar}]]
+                    </a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="row py-2 justify-content-center">
+        <div class="col-md-4">
+            <form method="POST" th:action="@{/registro/recordarUsuario}" 
+                  th:object="${usuario}" class="was-validated">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>[[#{registro.recordar}]]</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label>[[#{usuario.username}]]</label>
+                            <input type="text" class="form-control" th:field="*{username}"/>
+                        </div>                                                
+                        <div class="mb-3">
+                            <label>[[#{usuario.correo}]]</label>
+                            <input type="email" class="form-control" th:field="*{correo}"/>
+                        </div>
+                    </div>
+                    <div class="card-footer text-end">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-address-card"></i> [[#{accion.enviar.recordatorio}]]
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
